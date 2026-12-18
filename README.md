@@ -40,6 +40,16 @@ Make sure you have Java 17 or above installed.
 2. Open the project in IntelliJ IDEA or any other Java IDE.
 3. Run `Main.java`.
 
+### Running without an IDE
+
+You can download `Verso.jar` from the Releases section of this repository.
+Make sure you have Java 17 or newer installed, then run:
+
+```bash
+java -jar Verso.jar
+```
+No additional dependencies are required.
+
 ## Keyboard shortcuts
 
 | Shortcut | Action |
