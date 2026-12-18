@@ -109,10 +109,13 @@ public class MainWindow extends JFrame {
 
         addEditorListener(originalText);
         addEditorListener(modifiedText);
+        setupShortcuts();
 
         showPage("edit");
 
         setLocationRelativeTo(null);
+
+
     }
 
     // Creates the application header
@@ -185,6 +188,16 @@ public class MainWindow extends JFrame {
         controls.add(compareButton);
         controls.add(swapButton);
         controls.add(clearButton);
+        JButton filesButton = createButton("Files", false);
+
+        FileActions.attachMenu(
+                filesButton,
+                this,
+                originalText,
+                modifiedText
+        );
+
+        controls.add(filesButton);
 
         liveCompare.setFont(UI_FONT);
         liveCompare.setForeground(MUTED);
@@ -978,4 +991,52 @@ public class MainWindow extends JFrame {
             );
         }
     }
+
+
+    // Sets up keyboard shortcuts
+    private void setupShortcuts() {
+
+        addShortcut("ctrl ENTER", "compare",
+                () -> compareText(true));
+
+        addShortcut("ctrl shift X", "swap",
+                () -> swapText());
+
+        addShortcut("ctrl shift L", "clear",
+                () -> clearText());
+
+        addShortcut("ctrl O", "openOriginal",
+                () -> FileActions.openFile(this, originalText));
+
+        addShortcut("ctrl shift O", "openModified",
+                () -> FileActions.openFile(this, modifiedText));
+
+        addShortcut("ctrl shift S", "export",
+                () -> FileActions.exportComparison(
+                        this,
+                        originalText.getText(),
+                        modifiedText.getText()
+                ));
+    }
+
+    // Registers a shortcut for the application window
+    private void addShortcut(String shortcut, String name,
+                             Runnable action) {
+
+        JRootPane root = getRootPane();
+
+        root.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
+                .put(KeyStroke.getKeyStroke(shortcut), name);
+
+        root.getActionMap().put(name, new AbstractAction() {
+
+            @Override
+            public void actionPerformed(
+                    java.awt.event.ActionEvent e) {
+
+                action.run();
+            }
+        });
+    }
+
 }
